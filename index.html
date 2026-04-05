@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/vuetify@3.x/dist/vuetify.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.x/css/materialdesignicons.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vuetify@3.x/dist/vuetify.min.js"></script>
+
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <div id="app">
+        <v-app>
+            <v-app-bar>
+                <v-app-bar-nav-icon @click="toggleDrawer"></v-app-bar-nav-icon>
+                <v-app-bar-title>Coding Inquiry Portfolio</v-app-bar-title>
+            </v-app-bar>
+
+            <v-navigation-drawer v-model="openDrawer">
+                <v-list-item v-for="item in projects" :key="item.title" :href="item.url">
+                    {{ item.title }}
+                </v-list-item>
+            </v-navigation-drawer>
+
+            <v-main>
+                <v-container>
+                    <v-row>
+                        <v-col cols="12" md="4" v-for="item in projects" :key="item.title">
+                            <v-card :href="item.url">
+                                <v-img :src="item.image" height="200"></v-img>
+
+                                <v-card-title>
+                                    {{ item.title }}
+                                </v-card-title>
+
+                                <v-card-text>
+                                    {{ item.description }}
+                                </v-card-text>
+
+                                <v-card-text>
+                                    {{ item.whatILearned }}
+                                </v-card-text>
+                            </v-card>
+                        </v-col>
+                    </v-row>
+                </v-container>
+            </v-main>
+        </v-app>
+    </div>
+</body>
+
+</html>
